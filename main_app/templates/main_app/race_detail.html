@@ -1,0 +1,21 @@
+{% extends 'base.html' %} 
+{% load static %} 
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/races/race-detail.css' %}" />
+{% endblock %} 
+{% block content %}
+
+<div class="card" >   
+  <div class="card-content">
+    <h2>Race Type: {{ race.race_type}}</h2>
+    <h3> Event Date: {{ race.date }} </h3>
+    <h4>Duration (mi): {{ race.duration }}</h4>
+  </div>
+</div>
+
+<div class="btn-container">
+  <a href="{% url 'race-update' race.id %}" class="btn warn">Edit</a>
+  <a href="{% url 'race-delete' race.id %}" class="btn danger">Delete</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %} {% load static %} {% block head %}
+<link
+  rel="stylesheet"
+  href="{% static 'css/cars/car-index.css' %}"
+/>
+{% endblock %} {% block content %}
+<section class="page-header">
+  <h1>Car List</h1>
+  <img
+    src="{% static 'images/nfs-car1.png'%}"
+    alt="Skyline GTR"
+  />
+  <img
+    src="{% static 'images/nfs-list2.png'%}"
+    alt="A modified BMW M3"
+  />
+  <img
+    src="{% static 'images/nfs-list3.png'%}"
+    alt="A modified Acura NSX"
+  />
+  <img
+    src="{% static 'images/nfs-list4.png'%}"
+    alt="A modified NIssan GTR"
+  />
+</section>
+
+
+<section class="card-container">
+  {% for car in cars %}
+  <div class="card">
+    <a href="{% url 'car-detail' car.id %}">
+    <div class="card-content">
+      <div class="card-img-container">
+        <img
+          src="{% static 'images/nfs-car2.png' %}"
+          alt="A skater boy cat"
+        />
+      </div>
+      <h2 class="card-title">{{ car.make }}</h2>
+      {% if car.wins == 1 %}
+      <p>The {{ car.model }} has {{ car.wins }} win</p>
+      {% else %}
+      <p>The {{ car.model }} has {{ car.wins }} wins</p>
+      {% endif %}
+      <p>Style points: {{ car.style_points }}</p>
+    </div>
+    </a>
+  </div>
+  {% endfor %}
+</section>
+
+{% endblock %}

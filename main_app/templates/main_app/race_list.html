@@ -1,0 +1,27 @@
+{% extends 'base.html' %} 
+{% load static %} 
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/races/race-index.css' %}" />
+{% endblock %} 
+{% block content %}
+
+<section class="page-header">
+  <h1>All Races</h1>
+  <img src="{% static 'images/nfs-race.png' %}" alt="two modified cars completing a race" />
+</section>
+
+<section class="card-container">
+  {% for race in race_list %}
+    <div class="card" >
+      <a href="{% url 'race-detail' race.id %}">
+        <div class="card-content">
+          <h2>Race Type: {{ race.race_type}}</h2>
+          <h3> Event Date: {{ race.date }} </h3>
+          <h4>Duration (mi): {{ race.duration }}</h4>
+        </div>
+      </a>
+    </div>
+  {% endfor %}
+</section>
+
+{% endblock %}

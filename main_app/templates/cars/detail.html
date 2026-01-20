@@ -1,0 +1,110 @@
+{% extends 'base.html' %} 
+{% load static %} 
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/cars/car-detail.css' %}" />
+{% endblock %} 
+{% block content %}
+<section class="car-container">
+  <div class="car-img">
+    <img src="{% static 'images/nfs-car3.png' %}" alt="A cool green car" />
+  </div>
+  <div class="car-details">
+    <h1>{{ car.model }}</h1>
+    <h2>{{car.make}}</h2>
+      {% if car.wins == 1 %}
+      <p>The {{ car.model }} has {{ car.wins }} win</p>
+      {% else %}
+      <p>The {{ car.model }} has {{ car.wins }} wins</p>
+      {% endif %}
+      <p><small>Style points: {{ car.style_points }}</small></p>
+      <br/>
+    <div class="car-actions">
+      <a href="{% url 'car-update' car.id %}" class="btn warn">Edit</a>
+      <a href="{% url 'car-delete' car.id %}" class="btn danger">Delete</a>
+    </div>
+  </div>
+</section>
+
+
+<div class="modification-part-container">
+  <section class="modifications">
+    <div class="subsection-title">
+<h3>Add a Modification</h3>
+  <form  action="{% url 'add-modification' car.id %}"method="post" class="subsection-content" autocomplete="off">
+    {% csrf_token %} 
+    {{ modification_form.as_p }}
+    <br/>
+    <button type="submit" class="btn submit">Add Mod</button>
+  </form>
+  <br/>
+  <h2>Modifications</h2>
+  {% if car.modifications_set.all.count %}
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Part</th>
+          <th>Price(USD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for modification in car.modifications_set.all %}
+          <tr>
+            <td>{{modification.date}}</td>
+            <td>{{modification.get_part_display}}</td>
+            <td>{{modification.price}}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="subsection-content">
+      <p>The {{car.model}} has not been upgraded yet.</p>
+    </div>
+  {% endif %}
+</section>
+ <h3>{{ car.model }}'s Joined Races</h3>
+  <div class="subsection-content">
+    {% if car.races.count %} 
+      {% for race in car.races.all %}
+        <div class="race-container">
+          <a href="{% url 'race-detail' race.id %}">
+            <p>A {{ race.race_type }} taking place on {{ race.date}} </p>
+          </a>
+        <form action="{% url 'remove-race' car.id race.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Remove Race</button>
+        </form>
+        </div>
+      {% endfor %} 
+    {% else %}
+      <p class="no-races">{{car.model}} doesn't have scheduled events!</p>
+    {% endif %}
+  </div>
+  <br/>
+<section class="races">
+  <h3>Upcoming Events</h3>
+  <div class="subsection-content">
+    {% if races.count %}
+    {% for race in races %}
+      <div class="race-container">
+        <P>{{ race.race_type }}</P>
+        <p>{{ race.date }} </p>
+        <p>{{ race.duration }}(mi)</p>
+        <form action="{% url 'associate-race' car.id race.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn submit">Join Race</button>
+        </form>
+      </div>
+    {% endfor %}
+    {% else %}
+      <p class="all-races">{{car.model}} has joined all available races! 🏁</p>
+    {% endif %}
+  </div>
+</section>
+</div>
+
+
+
+{% endblock %}
